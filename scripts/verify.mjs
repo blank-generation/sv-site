@@ -14,6 +14,16 @@ if (html.includes('href="./media/Srinivas_Vijayakumar_CV.pdf"')) {
   failures.push("an old CV link is still present in index.html");
 }
 
+const size = statSync("index.html").size;
+if (size < 50_000) {
+  failures.push(`index.html looks truncated (${size} bytes, expected ~72 KB)`);
+}
+for (const marker of ["Television Dust", "Broadway Addicts", "atvdru@gmail.com"]) {
+  if (!html.includes(marker)) {
+    failures.push(`index.html lost original content: "${marker}"`);
+  }
+}
+
 const pdf = "media/Srinivas_Vijayakumar_resume_light.pdf";
 if (!existsSync(pdf)) {
   failures.push(`${pdf} is missing`);
