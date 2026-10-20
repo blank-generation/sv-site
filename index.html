@@ -41,30 +41,56 @@
   .sv-nav a { display:flex;align-items:center;justify-content:center;padding:0 clamp(12px,1.8vw,25px);border-left:1px solid rgba(18,16,14,.3);color:#12100E;white-space:nowrap;transition:background .18s ease,color .18s ease,transform .18s ease; }
   .sv-nav a:hover { background:#E0197C;color:#EDEBE3; }
   .sv-nav a:active { transform:translateY(1px); }
-  .sv-work-grid { display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:1px solid rgba(18,16,14,.28); }
-  .sv-case { min-width:0;border-right:1px solid rgba(18,16,14,.28);border-bottom:1px solid rgba(18,16,14,.28); }
-  .sv-case--seven { grid-column:span 7; }
-  .sv-case--five { grid-column:span 5; }
-  .sv-case--wide { grid-column:1/-1;display:grid;grid-template-columns:minmax(220px,.48fr) minmax(0,1fr); }
-  .sv-case-copy { padding:clamp(24px,3.6vw,52px);display:flex;flex-direction:column;gap:13px; }
-  .sv-case-heading { padding:clamp(24px,3.6vw,52px); }
-  .sv-case--wide .sv-case-copy { grid-column:2; }
-  .sv-case--wide .sv-case-heading { grid-column:1;grid-row:1;padding:clamp(24px,3.6vw,52px);border-right:1px solid rgba(18,16,14,.28); }
-  .sv-case-heading h4 { margin:10px 0 0;font-family:'Geist Pixel',monospace;font-size:clamp(22px,2.8vw,40px);line-height:1.08;font-weight:400; }
-  .sv-case-meta { font:14px 'VT323',monospace;letter-spacing:.07em;text-transform:uppercase;color:rgba(18,16,14,.68); }
-  .sv-case p { margin:0;font-size:16px;line-height:1.58;text-wrap:pretty; }
-  .sv-creative-grid .sv-case { display:flex;flex-direction:column; }
-  .sv-creative-grid .sv-case-heading { padding-bottom:20px; }
-  .sv-creative-grid .sv-case-copy { padding-top:0; }
-  .sv-creative-grid .sv-case--wide { display:grid;grid-template-columns:minmax(280px,.72fr) minmax(0,1.28fr);grid-template-rows:auto 1fr; }
-  .sv-creative-grid .sv-case--wide .sv-work-visual { grid-column:1;grid-row:1/3;min-height:430px;border-right:1px solid rgba(18,16,14,.28);border-bottom:0; }
-  .sv-creative-grid .sv-case--wide .sv-case-heading { grid-column:2;grid-row:1;border-right:0; }
-  .sv-creative-grid .sv-case--wide .sv-case-copy { grid-column:2;grid-row:2; }
-  .sv-work-visual { position:relative;overflow:hidden;min-height:clamp(240px,34vw,480px);border-bottom:1px solid rgba(18,16,14,.28);background-color:#DCD8CB;background-size:cover;background-position:center; }
-  .sv-work-visual::after { content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(18,16,14,.18) 0 1px,transparent 1px 4px);mix-blend-mode:multiply; }
-  .sv-work-link { margin-top:auto;padding-top:12px;font:14px 'VT323',monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px; }
-  .sv-stats { display:grid;grid-template-columns:repeat(4,minmax(0,1fr)); }
-  .sv-status { display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.55fr); }
+  :root { --sv-ink:#12100E;--sv-paper:#EDEBE3;--sv-accent:#E0197C;--sv-rule:rgba(18,16,14,.28);--sv-muted:rgba(18,16,14,.68);--sv-shell:#45413B;--sv-shell-edge:#090807;--sv-tray:#DCD8CB; }
+  .sv-guide-head { display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;padding:clamp(36px,4vw,56px) clamp(20px,4vw,56px) clamp(22px,2.6vw,34px); }
+  .sv-guide-title { margin:0;font-family:'Geist Pixel',monospace;font-size:clamp(28px,4vw,58px);line-height:1.05;font-weight:400; }
+  .sv-guide-filters { display:flex;border:1px solid var(--sv-ink); }
+  .sv-guide-filter { min-height:44px;padding:0 16px;border:0;border-left:1px solid var(--sv-ink);background:transparent;color:var(--sv-ink);font:16px 'VT323',monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .12s steps(2,end),color .12s steps(2,end); }
+  .sv-guide-filter:first-child { border-left:0; }
+  .sv-guide-count { margin-left:6px;color:var(--sv-muted); }
+  .sv-guide-filter:hover { color:var(--sv-accent); }
+  .sv-guide-filter[aria-pressed="true"] { background:var(--sv-ink);color:var(--sv-paper); }
+  .sv-guide-filter[aria-pressed="true"] .sv-guide-count { color:var(--sv-accent); }
+  .sv-guide { display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);border-top:1px solid var(--sv-ink); }
+  .sv-guide-list { margin:0;padding:0;list-style:none;min-width:0; }
+  .sv-ch { border-bottom:1px solid var(--sv-rule); }
+  .sv-ch:last-child { border-bottom:0; }
+  .sv-ch-h { margin:0;font:inherit; }
+  .sv-ch-btn { width:100%;display:grid;grid-template-columns:64px minmax(0,1fr) auto 16px;align-items:center;gap:18px;padding:clamp(16px,1.9vw,24px) clamp(20px,4vw,56px);border:0;background:transparent;color:var(--sv-ink);font:inherit;text-align:left;cursor:pointer;transition:background .12s steps(2,end),color .12s steps(2,end); }
+  .sv-ch-btn:focus-visible { outline-offset:-4px; }
+  .sv-ch-num { font:16px 'VT323',monospace;letter-spacing:.08em;color:var(--sv-muted); }
+  .sv-ch-title { font-family:'Geist Pixel',monospace;font-size:clamp(22px,2.5vw,38px);line-height:1.08;overflow-wrap:break-word; }
+  .sv-ch-meta { font:14px 'VT323',monospace;line-height:1.2;letter-spacing:.07em;text-transform:uppercase;text-align:right;color:var(--sv-muted); }
+  .sv-ch-sign { position:relative;width:16px;height:16px; }
+  .sv-ch-sign::before,.sv-ch-sign::after { content:'';position:absolute;left:0;right:0;top:7px;height:2px;background:currentColor; }
+  .sv-ch-sign::after { transform:rotate(90deg);transition:transform .2s steps(3,end); }
+  .sv-ch.is-open .sv-ch-sign::after { transform:rotate(0deg); }
+  .sv-ch.is-open .sv-ch-num { color:var(--sv-accent); }
+  @media (hover:hover) {
+    .sv-ch.is-tuned .sv-ch-btn { background:var(--sv-ink);color:var(--sv-paper); }
+    .sv-ch.is-tuned .sv-ch-num { color:var(--sv-accent); }
+    .sv-ch.is-tuned .sv-ch-meta { color:rgba(237,235,227,.7); }
+  }
+  .sv-ch-panel { display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .34s cubic-bezier(.2,.7,.2,1),visibility 0s linear .34s; }
+  .sv-ch.is-open .sv-ch-panel { grid-template-rows:1fr;visibility:visible;transition-delay:0s; }
+  .sv-ch-inner { min-height:0;overflow:hidden; }
+  .sv-ch-body { display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:6px clamp(20px,4vw,56px) clamp(24px,2.8vw,36px) calc(clamp(20px,4vw,56px) + 82px); }
+  .sv-ch-body p { margin:0;max-width:40em;font-size:16px;line-height:1.58;text-wrap:pretty; }
+  .sv-ch-mmeta { display:none;font:14px 'VT323',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--sv-muted); }
+  .sv-ch-stats { width:100%;max-width:40em;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px;border-top:1px solid var(--sv-rule);border-left:1px solid var(--sv-rule); }
+  .sv-ch-stat { padding:12px 14px;border-right:1px solid var(--sv-rule);border-bottom:1px solid var(--sv-rule);min-width:0; }
+  .sv-ch-stat-v { display:block;font:400 clamp(20px,2vw,28px)/1 'Geist Pixel',monospace;color:var(--sv-accent); }
+  .sv-ch-stat-l { display:block;margin-top:7px;font:13px/1.2 'VT323',monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--sv-muted); }
+  .sv-ch-link { font:15px 'VT323',monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px; }
+  .sv-monitor-col { min-width:0;padding:clamp(24px,3vw,44px);border-left:1px solid var(--sv-ink);background:var(--sv-tray); }
+  .sv-monitor-pin { position:sticky;top:84px; }
+  .sv-monitor { padding:clamp(12px,1.5vw,20px) clamp(12px,1.5vw,20px) 0;background:var(--sv-shell);border:1px solid var(--sv-shell-edge);box-shadow:9px 10px 0 var(--sv-shell-edge); }
+  .sv-monitor-screen { position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sv-ink);border:2px solid var(--sv-shell-edge);border-radius:14px/10px; }
+  .sv-monitor-canvas { position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated; }
+  .sv-monitor-screen::after { content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(18,16,14,.42) 0 1px,transparent 1px 4px),radial-gradient(ellipse at center,transparent 58%,rgba(9,8,7,.55) 100%); }
+  .sv-monitor-bar { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px 15px;color:#C8C3B7;font:14px 'VT323',monospace;letter-spacing:.11em;text-transform:uppercase; }
+  .sv-monitor-led { flex:none;width:9px;height:9px;border-radius:50%;background:var(--sv-accent);box-shadow:0 0 8px var(--sv-accent); }
+  .sv-monitor-hint { margin:20px 0 0;font:15px 'VT323',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--sv-muted); }
   .sv-process-stage { position:relative;min-height:clamp(590px,72vh,760px);overflow:hidden;background:#12100E;color:#EDEBE3;border-bottom:1px solid #12100E;isolation:isolate; }
   .sv-process-stage::after { content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(18,16,14,.88) 0,rgba(18,16,14,.52) 28%,transparent 58%); }
   .sv-process-copy { position:absolute;z-index:2;left:clamp(20px,4vw,56px);top:clamp(34px,6vw,80px);width:min(580px,48vw);display:flex;flex-direction:column;gap:18px;text-shadow:0 1px 0 #12100E; }
@@ -118,19 +144,31 @@
   .sv-meld-cta { align-self:flex-start;padding:12px 16px;border:1px solid rgba(237,235,227,.72);color:#EDEBE3;font:16px 'VT323',monospace;letter-spacing:.08em;text-transform:uppercase;transition:background .18s ease,color .18s ease,transform .18s ease; }
   .sv-meld-cta:hover { background:#E0197C;color:#EDEBE3;border-color:#E0197C; }
   .sv-meld-cta:active { transform:translateY(1px); }
+  @media (max-width:1100px) {
+    .sv-ch-btn { grid-template-columns:56px minmax(0,1fr) 16px; }
+    .sv-ch-meta { display:none; }
+    .sv-ch-mmeta { display:block; }
+    .sv-ch-body { padding-left:calc(clamp(20px,4vw,56px) + 74px); }
+    .sv-ch-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
   @media (max-width:760px) {
+    .sv-guide { grid-template-columns:1fr; }
+    .sv-monitor-col { order:-1;position:sticky;top:60px;z-index:5;padding:10px 12px 12px;border-left:0;border-bottom:1px solid var(--sv-ink);background:var(--sv-paper); }
+    .sv-monitor-pin { position:static; }
+    .sv-monitor { padding:7px 7px 0;box-shadow:4px 4px 0 var(--sv-shell-edge); }
+    .sv-monitor-screen { aspect-ratio:2/1;border-radius:10px/7px; }
+    .sv-monitor-bar { padding:6px 2px 8px;font-size:13px; }
+    .sv-monitor-hint { display:none; }
+    .sv-ch-btn { grid-template-columns:42px minmax(0,1fr) 14px;gap:10px;padding:16px 20px; }
+    .sv-ch-meta { display:none; }
+    .sv-ch-mmeta { display:block; }
+    .sv-ch-body { padding:0 20px 26px 72px; }
+    .sv-ch-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .sv-topbar { top:8px;width:calc(100% - 16px);min-height:44px;margin:8px auto;grid-template-columns:46px minmax(0,1fr);box-shadow:3px 3px 0 #12100E;font-size:12px; }
     .sv-mark { min-width:46px;padding:0;font-size:16px; }
     .sv-nav { display:grid;grid-template-columns:repeat(3,minmax(0,1fr)); }
     .sv-nav a { padding:10px 5px;line-height:1.05;text-align:center; }
     .sv-nav-hide-mobile { display:none !important; }
-    .sv-work-grid { grid-template-columns:1fr; }
-    .sv-case--seven,.sv-case--five,.sv-case--wide,.sv-creative-grid .sv-case--wide { grid-column:1;display:block; }
-    .sv-case--wide .sv-case-heading { border-right:0;border-bottom:1px solid rgba(18,16,14,.28); }
-    .sv-creative-grid .sv-case--wide .sv-work-visual { min-height:260px;border-right:0;border-bottom:1px solid rgba(18,16,14,.28); }
-    .sv-work-visual { min-height:240px; }
-    .sv-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .sv-status { grid-template-columns:1fr; }
     .sv-process-stage { min-height:610px; }
     .sv-process-stage::after { background:linear-gradient(180deg,rgba(18,16,14,.96) 0,rgba(18,16,14,.68) 43%,transparent 66%); }
     .sv-process-copy { top:32px;left:20px;width:calc(100% - 40px); }
@@ -157,7 +195,7 @@
   }
 </style>
 </helmet>
-<div style="background:#EDEBE3;color:#12100E;font-family:Archivo,Helvetica,sans-serif;min-height:100dvh;overflow-x:hidden">
+<div style="background:#EDEBE3;color:#12100E;font-family:Archivo,Helvetica,sans-serif;min-height:100dvh;overflow-x:clip">
   <a class="sv-skip" href="#work">Skip to selected work</a>
 
   <header class="sv-topbar">
@@ -195,40 +233,61 @@
     <!-- <div class="sv-process-caption" style="z-index:2"><span>Break / rebuild / repeat</span></div> -->
   </section>
 
-  <section class="sv-status" aria-label="Selected scale" style="background:#EDEBE3;color:#12100E;border-bottom:1px solid #12100E">
-    <div style="min-width:0">
-      <div class="sv-stats">
-        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
-          <div style="padding:clamp(20px,3vw,36px) clamp(16px,3vw,38px);border-right:1px solid rgba(18,16,14,.22);min-width:0">
-            <div style="font-family:'Geist Pixel',monospace;font-size:clamp(25px,3vw,43px);line-height:1;color:{{ s.color }}">{{ s.value }}</div>
-            <div style="margin-top:9px;font-family:'VT323',monospace;font-size:13px;line-height:1.25;letter-spacing:.11em;text-transform:uppercase;color:#5F5B54">{{ s.label }}</div>
-          </div>
+  <section id="work" style="border-bottom:1px solid #12100E">
+    <div class="sv-guide-head">
+      <h2 class="sv-guide-title">Selected work</h2>
+      <div class="sv-guide-filters" role="group" aria-label="Filter selected work">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+          <button type="button" class="sv-guide-filter" aria-pressed="{{ f.pressed }}" onClick="{{ f.select }}">{{ f.label }}<span class="sv-guide-count">{{ f.count }}</span></button>
         </sc-for>
       </div>
     </div>
-    <div style="position:relative;min-height:220px;overflow:hidden;border-left:1px solid rgba(18,16,14,.22)">
-      <img src="./media/td-wallpaper.jpg" alt="Generative terrain created by Television Dust" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-      <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(18,16,14,.05) 0 2px,rgba(18,16,14,.26) 2px 4px)"></div>
-    </div>
-  </section>
-
-  <section id="work" style="border-bottom:1px solid #12100E">
-    <h2 style="margin:0;padding:clamp(36px,4vw,56px) clamp(20px,4vw,56px);font-family:'Geist Pixel',monospace;font-size:clamp(28px,4vw,58px);line-height:1.05;font-weight:400">Selected work</h2>
-    <!-- <h3 style="margin:0;padding:0 clamp(20px,4vw,56px) 16px;font-size:18px;font-weight:600">Engineering</h3> -->
-    <div class="sv-work-grid">
-      <sc-for list="{{ engineeringWork }}" as="w" hint-placeholder-count="4">
-        <article class="sv-case {{ w.layout }}">
-          <div class="sv-case-heading">
-            <div class="sv-case-meta">{{ w.kind }} / {{ w.year }}</div>
-            <h4>{{ w.title }}</h4>
+    <div class="sv-guide">
+      <ol class="sv-guide-list" onMouseLeave="{{ untune }}" onMouseMove="{{ pointerMoved }}">
+        <sc-for list="{{ channels }}" as="c" hint-placeholder-count="7">
+          <li class="{{ c.rowClass }}">
+            <h3 class="sv-ch-h">
+              <button type="button" class="sv-ch-btn" id="{{ c.btnId }}" aria-expanded="{{ c.expanded }}" aria-controls="{{ c.panelId }}" onClick="{{ c.toggle }}" onMouseEnter="{{ c.hover }}" onFocus="{{ c.tune }}" onBlur="{{ untune }}">
+                <span class="sv-ch-num">CH{{ c.num }}</span>
+                <span class="sv-ch-title">{{ c.title }}</span>
+                <span class="sv-ch-meta">{{ c.kind }}<br>{{ c.year }}</span>
+                <span class="sv-ch-sign" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="sv-ch-panel" id="{{ c.panelId }}" role="region" aria-labelledby="{{ c.btnId }}">
+              <div class="sv-ch-inner">
+                <div class="sv-ch-body">
+                  <div class="sv-ch-mmeta">{{ c.kind }} / {{ c.year }}</div>
+                  <sc-for list="{{ c.paragraphs }}" as="p" hint-placeholder-count="2">
+                    <p>{{ p }}</p>
+                  </sc-for>
+                  <sc-if value="{{ c.stats }}">
+                    <div class="sv-ch-stats">
+                      <sc-for list="{{ c.stats }}" as="s" hint-placeholder-count="4">
+                        <div class="sv-ch-stat"><b class="sv-ch-stat-v">{{ s.value }}</b><span class="sv-ch-stat-l">{{ s.label }}</span></div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ c.url }}">
+                    <a class="sv-ch-link" href="{{ c.url }}" target="_blank" rel="noopener">More on Television Dust ↗</a>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </li>
+        </sc-for>
+      </ol>
+      <div class="sv-monitor-col">
+        <div class="sv-monitor-pin">
+          <div class="sv-monitor">
+            <div class="sv-monitor-screen">
+              <canvas class="sv-monitor-canvas" ref="{{ monitorRef }}" role="img" aria-label="{{ shownLabel }}"></canvas>
+            </div>
+            <div class="sv-monitor-bar" aria-hidden="true"><span>{{ shownCaption }}</span><span class="sv-monitor-led"></span></div>
           </div>
-          <div class="sv-case-copy">
-            <sc-for list="{{ w.paragraphs }}" as="p" hint-placeholder-count="3">
-              <p>{{ p }}</p>
-            </sc-for>
-          </div>
-        </article>
-      </sc-for>
+          <p class="sv-monitor-hint">Hover to tune in. Select a channel to read about it.</p>
+        </div>
+      </div>
     </div>
     <section class="sv-td" aria-labelledby="television-dust-title">
       <img class="sv-td-fallback" src="./uploads/art2.png" alt="" aria-hidden="true">
@@ -239,25 +298,6 @@
         <a class="sv-td-cta" href="https://televisiondust.art" target="_blank" rel="noopener">Visit Television Dust ↗</a>
       </div>
     </section>
-    <div class="sv-work-grid sv-creative-grid">
-      <sc-for list="{{ creativeWork }}" as="w" hint-placeholder-count="3">
-        <article class="sv-case {{ w.layout }}">
-          <div class="sv-work-visual" style="{{ w.previewStyle }}" role="img" aria-label="{{ w.visualLabel }}"></div>
-          <div class="sv-case-heading">
-            <div class="sv-case-meta">{{ w.kind }} / {{ w.year }}</div>
-            <h4>{{ w.title }}</h4>
-          </div>
-          <div class="sv-case-copy">
-            <sc-for list="{{ w.paragraphs }}" as="p" hint-placeholder-count="3">
-              <p>{{ p }}</p>
-            </sc-for>
-            <sc-if value="{{ w.url }}">
-              <a class="sv-work-link" href="{{ w.url }}" target="_blank" rel="noopener">More on Television Dust ↗</a>
-            </sc-if>
-          </div>
-        </article>
-      </sc-for>
-    </div>
   </section>
 
   <section id="meld" class="sv-meld" aria-labelledby="meld-title">
@@ -362,11 +402,20 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#E0197C&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#E0197C&quot;,&quot;#1B4FE0&quot;,&quot;#0F8A4B&quot;,&quot;#E2451B&quot;],&quot;section&quot;:&quot;Look&quot;},&quot;heroDecay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0,&quot;max&quot;:2,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Look&quot;}}">
 class Component extends DCLogic {
-  state = {};
+  state = { open: "extraa", hover: null, filter: "all", shown: "extraa" };
 
   work = [
     {
       id: "extraa",
+      group: "eng",
+      channel: "Platforms",
+      visualLabel: "Programme settings switching while one white-labelled app re-skins itself for rewards, loyalty and an EV shuttle",
+      stats: [
+        { value: "~3.0M", label: "Registered users" },
+        { value: "~60", label: "Enterprise clients" },
+        { value: "39M+", label: "Coupons issued" },
+        { value: "10+", label: "Products online" }
+      ],
       title: "Extraa platform",
       kind: "Product engineering",
       year: "2023-present",
@@ -377,6 +426,9 @@ class Component extends DCLogic {
     },
     {
       id: "we1",
+      group: "eng",
+      channel: "Payments",
+      visualLabel: "An encrypted NFC card tapping terminals that queue transactions offline and sync them to the server later",
       title: "Offline NFC wallet",
       kind: "Offline payments",
       year: "Apr-Jun 2026",
@@ -387,6 +439,9 @@ class Component extends DCLogic {
     },
     {
       id: "migration",
+      group: "eng",
+      channel: "Data",
+      visualLabel: "Rows from an old table splitting into new tables while duplicates are dropped and mismatches count down",
       title: "Migration tooling",
       kind: "Data systems",
       year: "2023",
@@ -397,6 +452,9 @@ class Component extends DCLogic {
     },
     {
       id: "factory",
+      group: "eng",
+      channel: "Agents",
+      visualLabel: "A plan, edit, test and review loop that repairs a failing test and completes five runs",
       title: "Factory Core",
       kind: "Side project / agent tooling",
       year: "2026",
@@ -407,6 +465,11 @@ class Component extends DCLogic {
     },
     {
       id: "heart",
+      group: "art",
+      channel: "Installation",
+      visualLabel: "Have A Heart installation with CRT televisions and mannequin limbs, pulsing with a heartbeat",
+      image: "./media/td-heart.webp",
+      url: "https://televisiondust.art/projects/have-a-heart/",
       title: "Have A Heart?",
       kind: "Installation",
       year: "2026",
@@ -417,6 +480,11 @@ class Component extends DCLogic {
     },
     {
       id: "angular",
+      group: "art",
+      channel: "Main stage",
+      visualLabel: "A musician performing in front of Angular Festival live visuals",
+      image: "./media/td-angular.webp",
+      url: "https://televisiondust.art/projects/angular-festival/",
       title: "The Angular Festival",
       kind: "Generative identity / live visuals",
       year: "2026",
@@ -427,6 +495,10 @@ class Component extends DCLogic {
     },
     {
       id: "multo",
+      group: "art",
+      channel: "Live systems",
+      visualLabel: "Multo routing live visual systems across the Omnivoid stage, holding the last frame when an input drops",
+      image: "./media/td-omnivoid.webp",
       title: "Multo",
       kind: "Live systems tool",
       year: "2019-present",
@@ -442,6 +514,7 @@ class Component extends DCLogic {
   fgrRef = React.createRef();
   tdRef = React.createRef();
   meldRef = React.createRef();
+  monitorRef = React.createRef();
 
   // Loop state lives on the canvas ELEMENT (canvas.__dust), not on this instance,
   // so any instance that finds a canvas without a live loop can start or heal one.
@@ -479,10 +552,12 @@ class Component extends DCLogic {
     this.initFgrCanvas(this.fgrRef.current);
     this.initTelevisionDust(this.tdRef.current);
     this.initMeldCanvas(this.meldRef.current);
+    this.initMonitor(this.monitorRef.current);
   }
 
   componentWillUnmount() {
     clearInterval(this.heal);
+    clearTimeout(this.keepTimer);
     const c = this.heroRef.current;
     if (c && c.__dust) {
       c.__dust.dead = true;
@@ -518,6 +593,12 @@ class Component extends DCLogic {
       if (meld.__meld.resizeObserver) meld.__meld.resizeObserver.disconnect();
       if (meld.__meld.move) meld.removeEventListener("pointermove", meld.__meld.move);
       if (meld.__meld.leave) meld.removeEventListener("pointerleave", meld.__meld.leave);
+    }
+    const monitor = this.monitorRef.current;
+    if (monitor && monitor.__monitor) {
+      monitor.__monitor.dead = true;
+      cancelAnimationFrame(monitor.__monitor.raf);
+      if (monitor.__monitor.observer) monitor.__monitor.observer.disconnect();
     }
   }
 
@@ -1195,6 +1276,409 @@ class Component extends DCLogic {
     }
   }
 
+  // The channel guide's monitor: one low-res canvas, upscaled with pixelated
+  // rendering, that cuts through a burst of static whenever the channel changes.
+  initMonitor(canvas) {
+    if (!canvas || canvas.__monitor) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const accent = this.props.accent || "#E0197C";
+    const ink = "#12100E", paper = "#EDEBE3", dim = "rgba(237,235,227,.46)", faint = "rgba(237,235,227,.16)";
+    const st = { dead: false, visible: true, raf: 0, id: "extraa", t: 0, s: {}, staticLeft: 0, last: 0, W: 384, H: 288 };
+    canvas.__monitor = st;
+    const noise = document.createElement("canvas");
+    const nctx = noise.getContext("2d");
+    const images = {};
+    this.work.forEach(w => {
+      if (!w.image) return;
+      const img = new Image();
+      img.onload = () => { if (reduced) st.draw(); };
+      img.src = w.image;
+      images[w.id] = img;
+    });
+    const rand = Math.random;
+    const lerp = (a, b, k) => a + (b - a) * k;
+    const ease = k => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 3);
+    const text = (str, x, y, size, color, align) => {
+      ctx.font = size + "px VT323, 'JetBrains Mono', monospace";
+      ctx.fillStyle = color;
+      ctx.textAlign = align || "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(str, x, y);
+    };
+    const box = (x, y, w, h, color) => { ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.strokeRect(Math.round(x) + .5, Math.round(y) + .5, Math.round(w), Math.round(h)); };
+    const fill = (x, y, w, h, color) => { ctx.fillStyle = color; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+    const hex = () => (rand() * 256 | 0).toString(16).toUpperCase().padStart(2, "0");
+
+    const photo = (id, t, rowOffset) => {
+      const { W, H } = st;
+      fill(0, 0, W, H, ink);
+      const img = images[id];
+      if (!img || !img.complete || !img.naturalWidth) { text("NO SIGNAL", W / 2, H / 2, 22, dim, "center"); return; }
+      const sr = img.naturalWidth / img.naturalHeight, tr = W / H;
+      let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+      if (sr > tr) { sw = sh * tr; sx = (img.naturalWidth - sw) / 2; } else { sh = sw / tr; sy = (img.naturalHeight - sh) / 2; }
+      for (let y = 0; y < H; y += 2) ctx.drawImage(img, sx, sy + y / H * sh, sw, sh / H * 2, rowOffset(y, t), y, W, 2);
+    };
+
+    const scenes = {
+      extraa(s, t) {
+        const { W, H } = st;
+        const presets = [["RETAIL REWARDS", [1, 1, 0, 1, 0], accent], ["CAFE LOYALTY", [1, 0, 1, 1, 0], "#F2C14E"], ["EV SHUTTLE", [0, 0, 0, 1, 1], "#4FA3E0"]];
+        const per = 2.8, idx = Math.floor(t / per) % 3, local = t % per;
+        const p = presets[idx], prev = presets[(idx + 2) % 3];
+        fill(0, 0, W, H, ink);
+        text("ONE PLATFORM / NO FORKS", 16, 26, 15, dim);
+        const rows = ["CAMPAIGN", "COUPONS", "CASHBACK", "BRANDING", "NFC PASS"];
+        const top = 46, rowH = Math.min(30, (H - 104) / rows.length);
+        rows.forEach((r, i) => {
+          const y = top + i * rowH;
+          const on = local > .12 + i * .07 ? p[1][i] : prev[1][i];
+          box(16, y, 13, 13, paper);
+          if (on) fill(19, y + 3, 8, 8, p[2]);
+          text(r, 38, y + 12, 16, on ? paper : dim);
+        });
+        const px = W * .55, pw = W - px - 16, py = 40, ph = H - 40 - 46;
+        box(px, py, pw, ph, paper);
+        fill(px + 1, py + 1, pw - 1, 22, p[2]);
+        text(p[0], px + 8, py + 17, 15, ink);
+        for (let i = 0; i < 3; i++) fill(px + 8, py + 34 + i * 16, (pw - 16) * [.9, .62, .76][i], 8, faint);
+        if (idx === 2) {
+          const rides = Math.min(10000, Math.floor(ease(local / (per * .7)) * 10000));
+          text("RIDES", px + 8, py + ph - 30, 15, dim);
+          text(rides.toLocaleString("en-IN") + (rides >= 10000 ? "+" : ""), px + 8, py + ph - 10, 22, paper);
+        } else {
+          fill(px + 8, py + ph - 30, pw - 16, 20, p[2]);
+          text(idx ? "STAMP CARD" : "REDEEM", px + pw / 2, py + ph - 15, 15, ink, "center");
+        }
+        if (local < .4) fill(px + 1, lerp(py + 23, py + ph, local / .4), pw - 1, py + ph - lerp(py + 23, py + ph, local / .4), ink);
+        fill(0, H - 34, W, 1, faint);
+        const tick = "~3.0M USERS  /  ~60 ENTERPRISE CLIENTS  /  39M+ COUPONS  /  10+ PRODUCTS  /  ";
+        ctx.font = "16px VT323, monospace";
+        const tw = ctx.measureText(tick).width, off = (t * 34) % tw;
+        text(tick, -off, H - 12, 16, paper);
+        text(tick, tw - off, H - 12, 16, paper);
+      },
+
+      we1(s, t, dt) {
+        const { W, H } = st;
+        if (!s.ready) Object.assign(s, { ready: true, seq: 4182, recon: 1093, next: .2, sync: 3.6, bt: 1, bytes: [], packets: [], terms: Array.from({ length: 10 }, (_, i) => ({ off: i % 4 === 1, q: i % 4 === 1 ? 2 : 0 })) });
+        const pad = 16, n = s.terms.length, tw = (W - pad * 2) / n, ty = H - 52;
+        const cw = W * .38, chh = cw * .6, cx = (W - cw) / 2, cy = H * .47 - chh / 2;
+        const termX = i => pad + i * tw + tw / 2;
+        s.next -= dt;
+        if (s.next <= 0) {
+          s.next = .38 + rand() * .32;
+          const i = rand() * n | 0;
+          s.seq++;
+          s.packets.push({ kind: "tap", i, k: 0, dur: .32, delay: 0 });
+        }
+        s.sync -= dt;
+        if (s.sync <= 0) {
+          s.sync = 4.4;
+          s.terms.forEach((term, i) => {
+            if (term.off) for (let q = 0; q < term.q; q++) s.packets.push({ kind: "up", i, k: 0, dur: .5, delay: q * .12 });
+            term.q = 0;
+            term.off = rand() < .3;
+          });
+        }
+        s.packets = s.packets.filter(pk => {
+          if (pk.delay > 0) { pk.delay -= dt; return true; }
+          pk.k += dt / pk.dur;
+          if (pk.k < 1) return true;
+          if (pk.kind === "tap") {
+            if (s.terms[pk.i].off) s.terms[pk.i].q = Math.min(6, s.terms[pk.i].q + 1);
+            else s.packets.push({ kind: "up", i: pk.i, k: 0, dur: .45, delay: 0 });
+          } else s.recon++;
+          return false;
+        });
+        s.bt += dt;
+        if (s.bt > .14) { s.bt = 0; s.bytes = Array.from({ length: 24 }, hex); }
+        fill(0, 0, W, H, ink);
+        box(pad, 12, W - pad * 2, 24, dim);
+        text("SERVER", pad + 8, 29, 16, paper);
+        text("RECONCILED " + s.recon.toLocaleString("en-IN"), W - pad - 8, 29, 16, paper, "right");
+        fill(cx, cy, cw, chh, "#211D1A");
+        box(cx, cy, cw, chh, accent);
+        s.bytes.forEach((b, i) => text(b, cx + 10 + (i % 8) * (cw - 20) / 8, cy + 20 + Math.floor(i / 8) * 15, 14, i % 5 ? dim : paper));
+        text("SEQ " + s.seq, cx + 10, cy + chh - 9, 15, paper);
+        text("AES", cx + cw - 10, cy + chh - 9, 15, accent, "right");
+        s.terms.forEach((term, i) => {
+          const x = termX(i);
+          fill(x - 8, ty, 16, 11, term.off ? faint : paper);
+          for (let q = 0; q < term.q; q++) fill(x - 4, ty - 6 - q * 5, 8, 3, accent);
+        });
+        s.packets.forEach(pk => {
+          if (pk.delay > 0) return;
+          const k = ease(pk.k), x = termX(pk.i);
+          const from = pk.kind === "tap" ? [W / 2, cy + chh] : [x, ty];
+          const to = pk.kind === "tap" ? [x, ty] : [x, 36];
+          fill(lerp(from[0], to[0], k) - 2, lerp(from[1], to[1], k) - 2, 4, 4, pk.kind === "tap" ? accent : paper);
+        });
+        text("21,116 CARDS / ~60 TERMINALS / OFFLINE FIRST", W / 2, H - 14, 15, dim, "center");
+      },
+
+      migration(s, t, dt) {
+        const { W, H } = st;
+        const top = 52, slot = 6, cap = Math.max(4, Math.floor((H - top - 46) / slot));
+        if (!s.ready) Object.assign(s, { ready: true, rows: [], spawn: 0, filled: [0, 0, 0], landed: [0, 0, 0], mis: 6, flash: 0 });
+        const cols = [W * .6, W * .6 + (W * .4 - 16) / 3, W * .6 + (W * .4 - 16) / 3 * 2], colW = (W * .4 - 16) / 3 - 6;
+        const mid = W * .44;
+        s.spawn -= dt;
+        if (s.spawn <= 0) {
+          s.spawn = .3;
+          const dup = rand() < .2, k = 2 + (rand() * 2 | 0), row = { y: top + rand() * (H - top - 60), w: 34 + rand() * 54, dup, k, p: 0, targets: [] };
+          if (!dup) for (let j = 0; j < k; j++) {
+            const c = (j + (rand() * 3 | 0)) % 3;
+            if (s.filled[c] >= cap) { s.filled = [0, 0, 0]; s.landed = [0, 0, 0]; s.flash = .3; s.mis = s.mis === 0 ? 6 : s.mis - 1; }
+            row.targets.push([c, s.filled[c]++]);
+          }
+          s.rows.push(row);
+        }
+        fill(0, 0, W, H, ink);
+        text("OLD / 1 TABLE", 16, 30, 16, dim);
+        text("NEW", cols[0], 30, 16, dim);
+        ["USERS", "WALLETS", "LEDGER"].forEach((l, c) => text(l, cols[c], 44, 13, faint));
+        for (let r = 0; r < cap; r++) fill(16, top + r * slot, 24 + Math.abs(Math.sin(r * 12.9898) * 43758.5453 % 1) * (W * .28), 3, faint);
+        s.landed.forEach((n, c) => { for (let r = 0; r < n; r++) fill(cols[c], top + r * slot, colW, 3, "rgba(237,235,227,.62)"); });
+        s.rows = s.rows.filter(row => {
+          row.p += dt / 1.5;
+          if (row.p >= 1) { row.targets.forEach(([c, r]) => { s.landed[c] = Math.max(s.landed[c], r + 1); }); return false; }
+          if (row.p < .5) {
+            const x = lerp(16, mid, ease(row.p / .5));
+            fill(x, row.y, row.w, 3, row.dup && row.p > .3 ? accent : paper);
+            if (row.dup && row.p > .3) text("DUP", x + row.w + 5, row.y + 5, 13, accent);
+          } else if (row.dup) {
+            ctx.globalAlpha = 1 - (row.p - .5) / .5;
+            fill(mid, row.y + (row.p - .5) * 90, row.w, 3, accent);
+            ctx.globalAlpha = 1;
+          } else {
+            const k = ease((row.p - .5) / .5);
+            row.targets.forEach(([c, r], j) => fill(lerp(mid + j * row.w / row.k, cols[c], k), lerp(row.y, top + r * slot, k), lerp(row.w / row.k - 3, colW, k), 3, paper));
+          }
+          return true;
+        });
+        if (s.flash > 0) { s.flash -= dt; fill(cols[0], top, W - cols[0] - 16, cap * slot, "rgba(224,25,124,.18)"); }
+        fill(0, H - 34, W, 1, faint);
+        text("~1,000,000 ROWS / LIVE SYNC", 16, H - 12, 16, paper);
+        text(s.mis ? "MISMATCHES " + s.mis : "CUTOVER OK", W - 16, H - 12, 16, s.mis ? paper : accent, "right");
+      },
+
+      factory(s, t, dt) {
+        const { W, H } = st;
+        const build = run => [["PLAN", 1.1], ["EDIT", 1.4], ...(run % 2 ? [["TEST", 1, "fail"], ["EDIT", 1.1]] : []), ["TEST", 1, "pass"], ["REVIEW", 1.1], ["DONE", 1.5]];
+        const enter = { PLAN: "> plan     frontier / 3 steps", EDIT: "> edit     local model / worktree", TEST: "> verify   pnpm check", REVIEW: "> review   frontier", DONE: "" };
+        if (!s.ready) Object.assign(s, { ready: true, run: 1, steps: build(1), i: 0, el: 0, rev: 0, log: [enter.PLAN] });
+        s.el += dt;
+        const cur = s.steps[s.i];
+        if (s.el >= cur[1]) {
+          s.el = 0;
+          if (cur[0] === "TEST") s.log.push(cur[2] === "fail" ? "  x 1 failing -> repair " + (++s.rev) + "/3" : "  ok 169 passed");
+          if (cur[0] === "REVIEW") s.log.push("  ok approved");
+          s.i++;
+          if (s.i >= s.steps.length) {
+            s.run = s.run % 5 + 1;
+            s.steps = build(s.run);
+            s.i = 0;
+            s.rev = 0;
+            s.log = [];
+          }
+          const next = s.steps[s.i][0];
+          s.log.push(next === "DONE" ? "ok run " + s.run + "/5 / source checkout untouched" : enter[next]);
+        }
+        const step = s.steps[s.i][0], k = s.el / s.steps[s.i][1];
+        fill(0, 0, W, H, ink);
+        const stages = [["PLAN", "FRONTIER"], ["EDIT", "LOCAL"], ["TEST", "TESTS"], ["REVIEW", "FRONTIER"]];
+        const gap = 10, bw = (W - 32 - gap * 3) / 4, by = 22, bh = 34;
+        stages.forEach(([name, who], i) => {
+          const x = 16 + i * (bw + gap), active = step === name || step === "DONE";
+          if (active) fill(x, by, bw, bh, step === "DONE" ? accent : paper);
+          else box(x, by, bw, bh, faint);
+          text(name, x + bw / 2, by + 22, 17, active ? ink : dim, "center");
+          text(who, x + bw / 2, by + bh + 15, 13, dim, "center");
+          if (step === name) fill(x, by + bh - 3, bw * k, 3, accent);
+          if (i < 3) fill(x + bw + 2, by + bh / 2, gap - 4, 1, dim);
+        });
+        if (step === "EDIT" && s.rev > 0) {
+          ctx.strokeStyle = accent;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          const x1 = 16 + 2 * (bw + gap) + bw / 2, x0 = 16 + (bw + gap) + bw / 2, y = by + bh + 22;
+          ctx.moveTo(x1, by + bh + 18); ctx.lineTo(x1, y); ctx.lineTo(x0, y); ctx.lineTo(x0, by + bh + 18);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        const ly = by + bh + 36, lh = 17, maxLines = Math.max(2, Math.floor((H - ly - 46) / lh));
+        box(16, ly, W - 32, maxLines * lh + 10, faint);
+        const lines = s.log.slice(-maxLines);
+        lines.forEach((line, i) => {
+          const shown = i === lines.length - 1 ? line.slice(0, Math.ceil(Math.min(1, k * 2.2) * line.length)) : line;
+          text(shown, 24, ly + 18 + i * lh, 15, /^\s*x /.test(line) ? accent : /^\s*ok/.test(line) ? paper : dim);
+        });
+        fill(0, H - 34, W, 1, faint);
+        text("RUN " + s.run + "/5", 16, H - 12, 16, paper);
+        text("REVISIONS " + "#".repeat(s.rev) + ".".repeat(3 - s.rev), W / 2, H - 12, 16, s.rev ? accent : dim, "center");
+        text("PASSED " + (step === "DONE" ? s.run : s.run - 1) + "/5", W - 16, H - 12, 16, paper, "right");
+      },
+
+      heart(s, t) {
+        const { W, H } = st;
+        const beat = k => Math.exp(-k * 10) + (k > .2 ? Math.exp(-(k - .2) * 13) * .6 : 0);
+        const pulse = beat((t % .86) / .86);
+        photo("heart", t, y => Math.sin(y * .06 + t * 3) * (1 + pulse * 9));
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        const base = H - 30;
+        for (let x = 0; x <= W; x += 2) {
+          const ph = ((x / W) * 2.6 - t * .9) % 1, k = ph < 0 ? ph + 1 : ph;
+          const v = k > .42 && k < .46 ? -22 * Math.sin((k - .42) / .04 * Math.PI) : k > .46 && k < .5 ? 9 * Math.sin((k - .46) / .04 * Math.PI) : 0;
+          if (x) ctx.lineTo(x, base + v); else ctx.moveTo(x, base + v);
+        }
+        ctx.stroke();
+        fill(12, 12, 116, 22, ink);
+        text("HOLD THE SENSOR", 18, 28, 15, paper);
+      },
+
+      angular(s, t) {
+        const { H } = st;
+        const band = (t * 70) % (H + 60) - 30;
+        photo("angular", t, y => Math.sin(y * .022 + t * .9) * 5 + (Math.abs(y - band) < 12 ? 16 : 0));
+        fill(12, 12, 132, 22, ink);
+        text("MAIN STAGE / OSC", 18, 28, 15, paper);
+      },
+
+      multo(s, t) {
+        const { W, H } = st;
+        const c = t % 4.4, lost = c > 2.4 && c < 3.5, held = lost ? t - (c - 2.4) : t;
+        photo("multo", held, y => Math.sin(y * .04 + held * 1.4) * 2.5);
+        if (lost) {
+          for (let y = 0; y < H * .18; y += 2) fill(0, y, W, 2, "rgba(237,235,227," + (rand() * .5).toFixed(2) + ")");
+          fill(12, H - 38, 250, 24, accent);
+          text("INPUT 02 LOST / HOLDING LAST FRAME", 20, H - 21, 15, paper);
+        } else if (c >= 3.5 && c < 4.2) {
+          fill(12, H - 38, 104, 24, paper);
+          text("RECOVERED", 20, H - 21, 15, ink);
+        }
+      }
+    };
+
+    const resize = () => {
+      const cw = canvas.clientWidth || 384, ch = canvas.clientHeight || 288;
+      const W = 384, H = Math.max(160, Math.round(W * ch / cw));
+      if (canvas.width !== W || canvas.height !== H) {
+        canvas.width = noise.width = st.W = W;
+        canvas.height = noise.height = st.H = H;
+      }
+    };
+    const drawStatic = k => {
+      const { W, H } = st;
+      const data = nctx.createImageData(W, H), d = data.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const v = rand() * 255;
+        const pink = rand() < .03;
+        d[i] = pink ? 224 : v; d[i + 1] = pink ? 25 : v; d[i + 2] = pink ? 124 : v; d[i + 3] = 255;
+      }
+      nctx.putImageData(data, 0, 0);
+      ctx.globalAlpha = k < .55 ? 1 : 1 - (k - .55) / .45;
+      ctx.drawImage(noise, 0, 0);
+      const roll = (k * 1.7 % 1) * H;
+      fill(0, roll, W, H * .12, "rgba(18,16,14,.55)");
+      ctx.globalAlpha = 1;
+    };
+    const render = dt => {
+      resize();
+      const scene = scenes[st.id];
+      if (scene) scene(st.s, st.t, dt);
+      if (st.staticLeft > 0) drawStatic(1 - st.staticLeft / .3);
+    };
+    st.tune = id => {
+      if (id === st.id || !scenes[id]) return;
+      st.id = id;
+      st.s = {};
+      st.t = 0;
+      if (reduced) { st.draw(); return; }
+      st.staticLeft = .3;
+    };
+    // Reduced motion: no static, no loop; settle each channel on a representative frame.
+    st.draw = () => {
+      resize();
+      st.s = {};
+      const scene = scenes[st.id];
+      for (let i = 0; i < 60; i++) scene(st.s, i * 1 / 20, 1 / 20);
+      st.t = 3;
+      scene(st.s, st.t, 0);
+    };
+    const frame = now => {
+      if (st.dead || canvas.__monitor !== st || !document.contains(canvas)) return;
+      const dt = Math.min(.05, (now - (st.last || now)) / 1000);
+      st.last = now;
+      if (st.visible) {
+        st.t += dt;
+        st.staticLeft = Math.max(0, st.staticLeft - dt);
+        render(dt);
+      }
+      st.raf = requestAnimationFrame(frame);
+    };
+    if (reduced) {
+      st.draw();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => st.draw());
+      window.addEventListener("resize", () => st.draw());
+    } else st.raf = requestAnimationFrame(frame);
+    if ("IntersectionObserver" in window) {
+      st.observer = new IntersectionObserver(entries => { st.visible = entries[0].isIntersecting; });
+      st.observer.observe(canvas);
+    }
+  }
+
+  showChannel(id) {
+    const monitor = this.monitorRef.current && this.monitorRef.current.__monitor;
+    if (monitor) monitor.tune(id);
+    if (this.state.shown !== id) this.setState({ shown: id });
+  }
+
+  tuneChannel(id) {
+    if (this.state.hover !== id) this.setState({ hover: id });
+    this.showChannel(id);
+  }
+
+  untuneChannel() {
+    if (this.state.hover !== null) this.setState({ hover: null });
+    if (this.state.open) this.showChannel(this.state.open);
+  }
+
+  toggleChannel(id) {
+    const opening = this.state.open !== id;
+    // Panels resize under a still pointer; ignore hover until it really moves.
+    this.holdHover = true;
+    this.setState({ open: opening ? id : null });
+    this.showChannel(id);
+    if (opening) this.keepChannelInView(id);
+  }
+
+  // Collapsing the previous panel can pull the opened row up under the sticky
+  // monitor (mobile) or the top bar; nudge it back once the panels settle.
+  keepChannelInView(id) {
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    clearTimeout(this.keepTimer);
+    this.keepTimer = setTimeout(() => {
+      const btn = document.getElementById("ch-" + id);
+      if (!btn) return;
+      const col = document.querySelector(".sv-monitor-col");
+      const floor = col && getComputedStyle(col).position === "sticky" ? col.getBoundingClientRect().bottom : 84;
+      const top = btn.getBoundingClientRect().top;
+      if (top < floor || top > window.innerHeight * .7) window.scrollBy({ top: top - floor - 8, behavior: reduced ? "auto" : "smooth" });
+    }, reduced ? 0 : 360);
+  }
+
+  setFilter(filter) {
+    const visible = this.work.filter(w => filter === "all" || w.group === filter);
+    const open = visible.some(w => w.id === this.state.open) ? this.state.open : visible[0].id;
+    this.setState({ filter, open, hover: null });
+    this.showChannel(open);
+  }
+
   scrambleFgrCanvas() {
     const canvas = this.fgrRef.current;
     const st = canvas && canvas.__fgr;
@@ -1208,23 +1692,29 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const accent = this.props.accent || "#E0197C";
-    const art = {
-      heart: ["./media/td-heart.webp", "Have A Heart installation with CRT televisions and mannequin limbs", "https://televisiondust.art/projects/have-a-heart/"],
-      angular: ["./media/td-angular.webp", "A musician performing in front of Angular Festival live visuals", "https://televisiondust.art/projects/angular-festival/"],
-      multo: ["./media/td-omnivoid.webp", "Multo routing live visual systems across the Omnivoid stage", ""]
-    };
-    const decorate = (layouts) => (w, i) => {
-      const media = art[w.id];
-      return Object.assign({}, w, {
-        layout: layouts[i],
-        visualLabel: media ? media[1] : "",
-        url: media ? media[2] : "",
-        previewStyle: media ? (media[3] || "background-color:#12100E;background-image:url('" + media[0] + "');background-size:cover;background-position:center") : ""
-      });
-    };
-    const engineeringWork = this.work.slice(0, 4).map(decorate(["sv-case--seven", "sv-case--five", "sv-case--five", "sv-case--seven"]));
-    const creativeWork = this.work.slice(4).map(decorate(["sv-case--seven", "sv-case--five", "sv-case--wide"]));
+    const { open, hover, filter, shown } = this.state;
+    const pad = n => String(n).padStart(2, "0");
+    const shownWork = this.work.find(w => w.id === shown) || this.work[0];
+    const channels = this.work
+      .map((w, i) => Object.assign({}, w, { num: pad(i + 1) }))
+      .filter(w => filter === "all" || w.group === filter)
+      .map(w => Object.assign(w, {
+        rowClass: "sv-ch" + (w.id === open ? " is-open" : "") + (w.id === hover ? " is-tuned" : ""),
+        expanded: String(w.id === open),
+        btnId: "ch-" + w.id,
+        panelId: "ch-" + w.id + "-panel",
+        stats: w.stats || null,
+        url: w.url || "",
+        toggle: () => this.toggleChannel(w.id),
+        tune: () => this.tuneChannel(w.id),
+        hover: () => { if (!this.holdHover) this.tuneChannel(w.id); }
+      }));
+    const filters = [["all", "All"], ["eng", "Engineering"], ["art", "Art"]].map(([id, label]) => ({
+      label,
+      count: this.work.filter(w => id === "all" || w.group === id).length,
+      pressed: String(filter === id),
+      select: () => this.setFilter(id)
+    }));
     return {
       heroRef: this.heroRef,
       processRef: this.processRef,
@@ -1232,20 +1722,23 @@ class Component extends DCLogic {
       tdRef: this.tdRef,
       meldRef: this.meldRef,
       _loop: this.startHealing(),
-      stats: [
-        { value: "~3.0M", label: "Registered users", color: accent },
-        { value: "~60", label: "Enterprise clients", color: accent },
-        { value: "39M+", label: "Coupons issued", color: accent },
-        { value: "10+", label: "Products online", color: accent }
-      ],
-      engineeringWork,
-      creativeWork,
+      monitorRef: this.monitorRef,
+      channels,
+      filters,
+      untune: () => this.untuneChannel(),
+      pointerMoved: e => {
+        if (!this.holdHover) return;
+        this.holdHover = false;
+        const btn = e.target && e.target.closest && e.target.closest(".sv-ch-btn");
+        if (btn) this.tuneChannel(btn.id.slice(3));
+      },
+      shownLabel: shownWork.visualLabel,
+      shownCaption: "CH" + pad(this.work.indexOf(shownWork) + 1) + " / " + shownWork.channel,
       scrambleFgr: () => this.scrambleFgrCanvas(),
       smallThings: [
         { title: "TV Synth", url: "https://tv-synth.vercel.app/", codeUrl: "https://github.com/blank-generation/tv-synth", desc: "A node-based video synth and feedback engine that builds GLSL shaders from connected modules." },
         { title: "Pink Section", url: "https://pink-section.vercel.app/", codeUrl: "", desc: "A tour site for Pink Section, built around a live generative Hydra background." },
         { title: "Blanc 3D Shop", url: "https://blank-generation.github.io/blanc-3d-shop/", codeUrl: "", desc: "A Three.js clothing browser with model and colour switching, connected to the actual shop." },
-        { title: "The Angular Festival", url: "https://www.theangularfestival.com/", codeUrl: "", desc: "The festival information site, carrying the sharp and blobby Bouba/Kiki identity onto the web." },
         { title: "Focus Group Radio", url: "https://fgr-ver.vercel.app/", codeUrl: "", desc: "A site for FGR. Its scanline-warp canvas is the thing moving beside this list." }
       ]
     };
