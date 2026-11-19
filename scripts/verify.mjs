@@ -2,12 +2,12 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 
 const failures = [];
 const html = readFileSync("index.html", "utf8");
-const resumeHref = 'href="./media/Srinivas_Vijayakumar_resume_light.pdf"';
+const resumeHref = 'href="./media/Srinivas_Vijayakumar_resume.pdf"';
 const resumeCount = html.split(resumeHref).length - 1;
 
 if (resumeCount < 2) {
   failures.push(
-    `expected the light resume link in both places, found ${resumeCount}`,
+    `expected both resume links to point at media/Srinivas_Vijayakumar_resume.pdf, found ${resumeCount}`,
   );
 }
 if (html.includes('href="./media/Srinivas_Vijayakumar_CV.pdf"')) {
@@ -24,7 +24,7 @@ for (const marker of ["Television Dust", "Broadway Addicts", "atvdru@gmail.com"]
   }
 }
 
-const pdf = "media/Srinivas_Vijayakumar_resume_light.pdf";
+const pdf = "media/Srinivas_Vijayakumar_resume.pdf";
 if (!existsSync(pdf)) {
   failures.push(`${pdf} is missing`);
 } else {
