@@ -145,6 +145,7 @@
   .sv-tv-screen img { display:block;width:100%;height:auto;filter:saturate(.82) contrast(1.15); }
   .sv-tv-screen::after { content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(18,16,14,.54) 0 1px,transparent 1px 4px); }
   .sv-tv-static { position:absolute;inset:-8%;pointer-events:none;opacity:.2;background:repeating-radial-gradient(circle at 20% 30%,rgba(237,235,227,.8) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,transparent 0 7px,rgba(224,25,124,.35) 7px 8px);mix-blend-mode:screen;animation:svstatic .22s steps(2,end) infinite; }
+  #sound .sv-sound-copy a > span:last-child { white-space:nowrap; }
   .sv-tv-controls { position:absolute;left:clamp(16px,2vw,26px);right:clamp(16px,2vw,26px);bottom:15px;display:flex;align-items:center;justify-content:flex-end;color:var(--sv-on-ink-soft);font:13px var(--sv-screen);letter-spacing:.11em;text-transform:uppercase; }
   .sv-tv-controls span:last-child { display:block;width:18px;height:18px;border:1px solid var(--sv-on-ink-soft);border-radius:50%;box-shadow:-28px 0 0 -7px var(--sv-accent); }
   .sv-td { position:relative;min-height:clamp(520px,72vh,760px);overflow:hidden;background:var(--sv-td);color:var(--sv-paper);border-bottom:1px solid var(--sv-ink);isolation:isolate; }
@@ -381,6 +382,9 @@
           <p style="margin:20px 0 0;font-size:var(--sv-fs-lead);line-height:1.5;max-width:34em;text-wrap:pretty;color:var(--sv-on-ink-soft)">Frontman, guitarist, songwriter. <em style="font-style:normal;color:var(--sv-paper);border-bottom:1px solid var(--sv-accent)">No Act</em>, our debut, came out in 2014 and is on all platforms. The live set at Omnivoid is up in full.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:1px;min-width:0">
+          <a href="https://thebroadwayaddicts.com/" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--sv-rule-on-ink);color:var(--sv-paper);font-family:var(--sv-mono);font-size:var(--sv-fs-ui);letter-spacing:.06em;text-transform:uppercase" style-hover="color:var(--sv-accent-bright)">
+            <span>Band website</span><span>Website ↗</span>
+          </a>
           <a href="https://www.youtube.com/watch?v=mjrd-SQlfNk" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--sv-rule-on-ink);color:var(--sv-paper);font-family:var(--sv-mono);font-size:var(--sv-fs-ui);letter-spacing:.06em;text-transform:uppercase" style-hover="color:var(--sv-accent-bright)">
             <span>Live at Omnivoid - full set</span><span>YouTube ↗</span>
           </a>
@@ -1831,6 +1835,7 @@ class Component extends DCLogic {
       smallThings: [
         { title: "TV Synth", url: "https://tv-synth.vercel.app/", codeUrl: "https://github.com/blank-generation/tv-synth", desc: "A node-based video synth and feedback engine that builds GLSL shaders from connected modules." },
         { title: "Pink Section", url: "https://pink-section.vercel.app/", codeUrl: "", desc: "A tour site for Pink Section, built around a live generative Hydra background." },
+        { title: "The Broadway Addicts", url: "https://thebroadwayaddicts.com/", codeUrl: "", desc: "An Astro site for my band, with the No Act EP, the live set and a press kit to download." },
         { title: "Blanc 3D Shop", url: "https://blank-generation.github.io/blanc-3d-shop/", codeUrl: "", desc: "A Three.js clothing browser with model and colour switching, connected to the actual shop." },
         { title: "Focus Group Radio", url: "https://fgr-anew.vercel.app/", codeUrl: "", desc: "A site for FGR, still a work in progress. Its scanline-warp canvas is the thing moving beside this list." }
       ]
