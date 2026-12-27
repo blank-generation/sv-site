@@ -271,7 +271,7 @@
     </div>
     <div class="sv-guide">
       <ol class="sv-guide-list" onMouseLeave="{{ untune }}" onMouseMove="{{ pointerMoved }}">
-        <sc-for list="{{ channels }}" as="c" hint-placeholder-count="8">
+        <sc-for list="{{ channels }}" as="c" hint-placeholder-count="9">
           <li class="{{ c.rowClass }}">
             <h3 class="sv-ch-h">
               <button type="button" class="sv-ch-btn" id="{{ c.btnId }}" aria-expanded="{{ c.expanded }}" aria-controls="{{ c.panelId }}" onClick="{{ c.toggle }}" onMouseEnter="{{ c.hover }}" onFocus="{{ c.tune }}" onBlur="{{ untune }}">
@@ -360,7 +360,7 @@
         <h2 style="margin:0;font-family:var(--sv-display);font-size:clamp(28px,4vw,56px);line-height:1.05;font-weight:400">Small things</h2>
         <p class="sv-small-intro">Sketches, side projects and websites I made because somebody needed one, or because I wanted to see if an idea would work.</p>
         <div>
-          <sc-for list="{{ smallThings }}" as="s" hint-placeholder-count="5">
+          <sc-for list="{{ smallThings }}" as="s" hint-placeholder-count="7">
             <article class="sv-small-item">
               <a class="sv-small-title" href="{{ s.url }}" target="_blank" rel="noopener"><span>{{ s.title }}</span><span aria-hidden="true">↗</span></a>
               <p class="sv-small-desc">{{ s.desc }}</p>
@@ -507,6 +507,7 @@ class Component extends DCLogic {
       channel: "Agents",
       visualLabel: "A plan, edit, test and review loop that repairs a failing test and completes five runs",
       title: "Factory Core",
+      links: [{ href: "https://github.com/blank-generation/factory-dust", label: "Source on GitHub ↗" }],
       kind: "Side project / agent tooling",
       year: "2026",
       paragraphs: [
@@ -552,10 +553,24 @@ class Component extends DCLogic {
       image: "./media/td-omnivoid.webp",
       title: "Multo",
       kind: "Live systems tool",
-      year: "2019-present",
+      year: "2026",
       paragraphs: [
         "USB capture cards die mid-show, and they used to take my whole visuals rig down with them. Multo is a small openFrameworks app that sits in between. It holds the last good frame and lets me revive a feed without stopping the show.",
         "It has grown to route Unity and Kinect scenes, a second VJ's feeds, projectors and an LED wall. An open-source release is on the way."
+      ]
+    },
+    {
+      id: "aifiltercam",
+      group: "art",
+      channel: "Live AI",
+      visualLabel: "A live camera feed on one side and its AI repaint on the other, the painted frame sliding to follow the movement until the next one arrives",
+      links: [{ href: "https://github.com/blank-generation/AIFilterCam", label: "Source on GitHub ↗" }],
+      title: "AIFilterCam",
+      kind: "Live AI video filter",
+      year: "2026",
+      paragraphs: [
+        "A live AI video filter for VJs that runs entirely on a Mac. It repaints a webcam or any Syphon source from a text prompt with SD-Turbo on Core ML, then publishes the result as a new Syphon source. That way it slots in between whatever apps are already in the chain.",
+        "The model only manages about two frames a second, so optical flow pushes the last AI frame around to follow the live video while the output holds 60 fps. Swapping in TAESD cut image encoding from 488 ms to 37 ms a frame. It started from Keijiro Takahashi's Dcam and his Core ML model conversion."
       ]
     }
   ];
@@ -1621,6 +1636,54 @@ class Component extends DCLogic {
         text("PASSED " + (step === "DONE" ? s.run : s.run - 1) + "/5", W - 16, H - 12, 16, paper, "right");
       },
 
+      aifiltercam(s, t, dt) {
+        const { W, H } = st;
+        const prompts = [["ABSTRACT CITYSCAPE", accent], ["NEON JUNGLE", "#4FA3E0"], ["OIL PAINT STORM", "#F2C14E"]];
+        const pad = 16, gap = 10, pw = (W - pad * 2 - gap) / 2, py = 40, ph = H - py - 50;
+        const figX = k => .5 + Math.sin(k * 1.3) * .28;
+        const hash = (i, seed) => { const v = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453; return v - Math.floor(v); };
+        const grab = () => ({ seed: rand() * 1000, x: figX(t), p: Math.floor(t / 4.3) % 3 });
+        if (!s.ready) Object.assign(s, { ready: true, ai: 0, cur: grab(), prev: null, tr: 1 });
+        s.ai += dt;
+        if (s.ai >= .43) { s.ai = 0; s.prev = s.cur; s.cur = grab(); s.tr = 0; }
+        s.tr = Math.min(1, s.tr + dt / .18);
+        const prompt = prompts[s.cur.p];
+        fill(0, 0, W, H, ink);
+        text("PROMPT / " + prompt[0], pad, 26, 15, dim);
+        // live input: a waving figure
+        const lx = pad, rx = pad + pw + gap, fx = figX(t);
+        box(lx, py, pw, ph, faint);
+        const bx = lx + fx * pw, base = py + ph;
+        fill(bx - 9, base - ph * .5, 18, ph * .5 - 1, paper);
+        fill(bx - 7, base - ph * .5 - 16, 14, 14, paper);
+        const wave = Math.sin(t * 7) * 6;
+        fill(bx + 9, base - ph * .5 + 2 + wave, 12, 4, paper);
+        text("SYPHON IN", lx + 6, py + ph + 15, 13, dim);
+        // AI output: skyline repainted around the figure, pushed by live motion
+        const paint = (f, alpha) => {
+          const shift = (fx - f.x) * pw, n = 14, cw = pw / n;
+          const col = prompts[f.p][1];
+          ctx.save();
+          ctx.beginPath(); ctx.rect(rx + 1, py + 1, pw - 1, ph - 1); ctx.clip();
+          ctx.globalAlpha = alpha;
+          for (let i = -2; i < n + 2; i++) {
+            const cx = rx + i * cw + shift, d = Math.abs((i + .5) / n - f.x);
+            const h = ph * (.18 + hash(i, f.seed) * .3 + Math.max(0, .42 - d) * 1.3);
+            fill(cx, py + ph - h, cw - 2, h, hash(i + 40, f.seed) > .7 ? paper : col);
+            for (let w = py + ph - h + 6; w < py + ph - 6; w += 9) if (hash(i * 31 + w, f.seed) > .55) fill(cx + 3, w, 3, 3, ink);
+          }
+          ctx.restore();
+          ctx.globalAlpha = 1;
+        };
+        if (s.prev && s.tr < 1) paint(s.prev, 1);
+        paint(s.cur, s.prev ? ease(s.tr) : 1);
+        box(rx, py, pw, ph, prompt[1]);
+        text("AI OUT", rx + 6, py + ph + 15, 13, dim);
+        fill(rx + pw - 46, py + ph + 6, 46 * (s.ai / .43), 3, prompt[1]);
+        fill(0, H - 26, W, 1, faint);
+        text("AI 2.3 FPS / OUTPUT 60 FPS / 37 MS ENCODE", W / 2, H - 8, 15, paper, "center");
+      },
+
       heart(s, t) {
         const { W, H } = st;
         const beat = k => Math.exp(-k * 10) + (k > .2 ? Math.exp(-(k - .2) * 13) * .6 : 0);
@@ -1837,7 +1900,8 @@ class Component extends DCLogic {
         { title: "TV Synth", url: "https://tv-synth.vercel.app/", codeUrl: "https://github.com/blank-generation/tv-synth", desc: "A node-based video synth and feedback engine that builds GLSL shaders from connected modules." },
         { title: "Pink Section", url: "https://pink-section.vercel.app/", codeUrl: "", desc: "A tour site for Pink Section, built around a live generative Hydra background." },
         { title: "The Broadway Addicts", url: "https://thebroadwayaddicts.com/", codeUrl: "", desc: "An Astro site for my band, with the No Act EP, the live set and a press kit to download." },
-        { title: "Blanc 3D Shop", url: "https://blank-generation.github.io/blanc-3d-shop/", codeUrl: "", desc: "A Three.js clothing browser with model and colour switching, connected to the actual shop." },
+        { title: "Blanc 3D Shop", url: "https://blank-generation.github.io/blanc-3d-shop/", codeUrl: "https://github.com/blank-generation/blanc-3d-shop", desc: "A Three.js clothing browser with model and colour switching, connected to the actual shop." },
+        { title: "Monopoliox", url: "https://monopoliox.tvdust.workers.dev/", codeUrl: "https://github.com/blank-generation/monopoliox", desc: "A bank for board game nights. Scan a QR code and get a wallet on your phone, no accounts. It borrows ideas from the cashless systems I build at work, like an append-only ledger and idempotent payments, and runs on Cloudflare Durable Objects." },
         { title: "Focus Group Radio", url: "https://fgr-anew.vercel.app/", codeUrl: "", desc: "A site for FGR, still a work in progress. Its scanline-warp canvas is the thing moving beside this list." }
       ]
     };
