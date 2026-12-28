@@ -8,7 +8,7 @@
 <meta property="og:title" content="Srinivas Vijayakumar - Senior Product Engineer & New-Media Artist">
 <meta property="og:description" content="Product engineering, live systems, hardware and new-media work by Srinivas Vijayakumar.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="./uploads/assets-1788968613022-lcao.jpeg">
+<meta property="og:image" content="https://srinivas-v.space/uploads/assets-1788968613022-lcao.jpeg">
 <meta property="og:image:alt" content="Black-and-white portrait of Srinivas Vijayakumar">
 <title>Srinivas Vijayakumar - Senior Product Engineer & New-Media Artist</title>
 <link rel="icon" href="./media/favicon.svg" type="image/svg+xml">
@@ -512,7 +512,7 @@ class Component extends DCLogic {
     },
     {
       id: "aifiltercam",
-      video: { src: "./media/aifiltercam-demo.mp4", poster: "./media/aifiltercam-demo.jpg", w: 800, h: 366, label: "Webcam input beside AIFilterCam output, a person repainted as an abstract cityscape that moves with them" },
+      video: { src: "./media/aifiltercam-flowers.mp4", poster: "./media/aifiltercam-flowers.jpg", w: 780, h: 234, label: "Webcam input beside AIFilterCam output, a person repainted as a painting of flowers that moves with them" },
       group: "art",
       channel: "Live AI",
       visualLabel: "A live camera feed on one side and its AI repaint on the other, the painted frame sliding to follow the movement until the next one arrives",
@@ -522,7 +522,7 @@ class Component extends DCLogic {
       year: "2026",
       paragraphs: [
         "A live AI video filter for VJs that runs entirely on a Mac. It repaints a webcam or any Syphon source from a text prompt with SD-Turbo on Core ML, then publishes the result as a new Syphon source. That way it slots in between whatever apps are already in the chain.",
-        "The model only manages about three frames a second at default settings, so optical flow pushes the last AI frame around to follow the live video while the output holds 60 fps. Swapping in TAESD cut image encoding and decoding from 488 ms to 37 ms a frame. Inspired by Keijiro Takahashi's Dcam, and uses his Core ML model conversion."
+        "The model only manages about five frames a second, so optical flow pushes the last AI frame around to follow the live video while the output holds 60 fps. It started at two. Most of the gain came from a smaller image encoder and decoder, and from cutting work the model was repeating on every frame. Inspired by Keijiro Takahashi's Dcam, and uses his Core ML model conversion."
       ]
     },
     {
@@ -1721,7 +1721,7 @@ class Component extends DCLogic {
         const grab = () => ({ seed: rand() * 1000, x: figX(t), p: 0 });
         if (!s.ready) Object.assign(s, { ready: true, ai: 0, cur: grab(), prev: null, tr: 1 });
         s.ai += dt;
-        if (s.ai >= .33) { s.ai = 0; s.prev = s.cur; s.cur = grab(); s.tr = 0; }
+        if (s.ai >= .2) { s.ai = 0; s.prev = s.cur; s.cur = grab(); s.tr = 0; }
         s.tr = Math.min(1, s.tr + dt / .18);
         const prompt = prompts[s.cur.p];
         fill(0, 0, W, H, ink);
@@ -1755,9 +1755,9 @@ class Component extends DCLogic {
         paint(s.cur, s.prev ? ease(s.tr) : 1);
         box(rx, py, pw, ph, prompt[1]);
         text("AI OUT", rx + 6, py + ph + 15, 13, dim);
-        fill(rx + pw - 46, py + ph + 6, 46 * (s.ai / .33), 3, prompt[1]);
+        fill(rx + pw - 46, py + ph + 6, 46 * (s.ai / .2), 3, prompt[1]);
         fill(0, H - 26, W, 1, faint);
-        text("AI ~3 FPS / OUTPUT 60 FPS / 37 MS IN/OUT", W / 2, H - 8, 15, paper, "center");
+        text("AI ~5 FPS / OUTPUT 60 FPS / 37 MS IN/OUT", W / 2, H - 8, 15, paper, "center");
       },
 
       heart(s, t) {
