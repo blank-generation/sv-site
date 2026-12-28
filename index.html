@@ -516,13 +516,13 @@ class Component extends DCLogic {
       group: "art",
       channel: "Live AI",
       visualLabel: "A live camera feed on one side and its AI repaint on the other, the painted frame sliding to follow the movement until the next one arrives",
-      links: [{ href: "https://github.com/blank-generation/AIFilterCam", label: "Source on GitHub ↗" }],
+      links: [{ href: "https://github.com/blank-generation/AIFilterCam/releases", label: "Try it on your Mac ↗" }, { href: "https://github.com/blank-generation/AIFilterCam", label: "Source on GitHub ↗" }],
       title: "AIFilterCam",
       kind: "Real-time AI video",
       year: "2026",
       paragraphs: [
         "A live AI video filter for VJs that runs entirely on a Mac. It repaints a webcam or any Syphon source from a text prompt with SD-Turbo on Core ML, then publishes the result as a new Syphon source. That way it slots in between whatever apps are already in the chain.",
-        "The model only manages about two frames a second at default settings, so optical flow pushes the last AI frame around to follow the live video while the output holds 60 fps. Swapping in TAESD cut image encoding and decoding from 488 ms to 37 ms a frame. Inspired by Keijiro Takahashi's Dcam, and uses his Core ML model conversion."
+        "The model only manages about three frames a second at default settings, so optical flow pushes the last AI frame around to follow the live video while the output holds 60 fps. Swapping in TAESD cut image encoding and decoding from 488 ms to 37 ms a frame. Inspired by Keijiro Takahashi's Dcam, and uses his Core ML model conversion."
       ]
     },
     {
@@ -1721,7 +1721,7 @@ class Component extends DCLogic {
         const grab = () => ({ seed: rand() * 1000, x: figX(t), p: 0 });
         if (!s.ready) Object.assign(s, { ready: true, ai: 0, cur: grab(), prev: null, tr: 1 });
         s.ai += dt;
-        if (s.ai >= .43) { s.ai = 0; s.prev = s.cur; s.cur = grab(); s.tr = 0; }
+        if (s.ai >= .33) { s.ai = 0; s.prev = s.cur; s.cur = grab(); s.tr = 0; }
         s.tr = Math.min(1, s.tr + dt / .18);
         const prompt = prompts[s.cur.p];
         fill(0, 0, W, H, ink);
@@ -1755,9 +1755,9 @@ class Component extends DCLogic {
         paint(s.cur, s.prev ? ease(s.tr) : 1);
         box(rx, py, pw, ph, prompt[1]);
         text("AI OUT", rx + 6, py + ph + 15, 13, dim);
-        fill(rx + pw - 46, py + ph + 6, 46 * (s.ai / .43), 3, prompt[1]);
+        fill(rx + pw - 46, py + ph + 6, 46 * (s.ai / .33), 3, prompt[1]);
         fill(0, H - 26, W, 1, faint);
-        text("AI ~2 FPS / OUTPUT 60 FPS / 37 MS IN/OUT", W / 2, H - 8, 15, paper, "center");
+        text("AI ~3 FPS / OUTPUT 60 FPS / 37 MS IN/OUT", W / 2, H - 8, 15, paper, "center");
       },
 
       heart(s, t) {
